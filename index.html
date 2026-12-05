@@ -1,51 +1,450 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b18"><link rel="manifest" href="manifest.json">
-<title>MADHU AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06140f">
+<title>Madhuri Cricket Score</title>
 <style>
-:root{--bg:#080b18;--panel:#12182b;--line:#26365d;--blue:#35baff;--red:#ff315b;--txt:#f5f7ff;--muted:#aeb9d4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#17264b,#080b18 55%);color:var(--txt);font-family:system-ui,-apple-system,sans-serif}
-header{padding:20px 18px 10px;display:flex;align-items:center;justify-content:space-between}h1{margin:0;font-size:25px;letter-spacing:2px}h1 span{color:#ff4268}.sub{color:var(--muted);font-size:12px}
-main{max-width:650px;margin:auto;padding:10px 16px 100px}.hero{text-align:center;padding:12px 0 18px}
-.avatar{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid #47baff;box-shadow:0 0 22px #1c9cff88,0 0 50px #ff315b44}
-.status{color:#7ee5ad;font-size:12px;margin:10px}.card{background:#11182bdf;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0005}
-h2{font-size:17px;margin:0 0 12px}.mic{width:82px;height:82px;border-radius:50%;border:0;color:white;font-size:30px;background:linear-gradient(140deg,#168dff,#743bff 60%,#ff315b);box-shadow:0 0 28px #328fff88}
-.mic:active{transform:scale(.96)}.hint{font-size:12px;color:var(--muted);margin-top:9px}
-#heard,#reply{font-size:14px;line-height:1.5;white-space:pre-wrap}.row{display:flex;gap:8px}input,textarea{width:100%;background:#080e20;border:1px solid #31436e;border-radius:12px;color:white;padding:12px;font:inherit}button.action{border:0;border-radius:12px;background:#176bc1;color:white;padding:11px 14px;font-weight:700;white-space:nowrap}
-.item{padding:10px;border-bottom:1px solid #273451;display:flex;justify-content:space-between;gap:10px}.item:last-child{border:0}.item small{color:var(--muted)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#090d1cf2;border-top:1px solid #26365d;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));font-size:12px;color:#b8c7e8}
-nav a{color:inherit;text-decoration:none;text-align:center}.warn{font-size:11px;color:#f8c97b;line-height:1.5}
-</style></head>
+:root{
+  --bg:#06140f;
+  --phone:#0b1f18;
+  --card:#112c22;
+  --card2:#173b2e;
+  --line:rgba(245, 185, 66, 0.22);
+  --text:#f6f8f6;
+  --muted:#9fb8ac;
+  --gold:#f5b942;
+  --green:#1fd18b;
+  --live:#ff3b5c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 50% 10%, #163b2c 0%, #050e0a 70%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:14px 10px 28px;
+}
+
+.phone-frame{
+  width:100%;
+  max-width:430px;
+  background:var(--phone);
+  border:2px solid rgba(245,185,66,0.35);
+  border-radius:32px;
+  overflow:hidden;
+  box-shadow:0 22px 60px rgba(0,0,0,0.65), 0 0 35px rgba(31,209,139,0.12);
+  display:flex;
+  flex-direction:column;
+  min-height:780px;
+  position:relative;
+}
+
+.app-header{
+  padding:15px 16px 12px;
+  background:linear-gradient(180deg, rgba(245,185,66,0.12), transparent);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.app-title{font-size:17px;font-weight:800;letter-spacing:0.7px}
+.app-title span{color:var(--gold)}
+.app-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.live-badge{
+  background:rgba(255,59,92,0.18);
+  border:1px solid rgba(255,59,92,0.55);
+  color:#ff8599;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+}
+
+.app-body{
+  padding:12px 14px 78px;
+  flex:1;
+}
+
+.match-tabs{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;
+  scrollbar-width:none;
+}
+.match-tabs::-webkit-scrollbar{display:none}
+.m-pill{
+  white-space:nowrap;padding:7px 12px;border-radius:14px;font-size:12px;
+  background:var(--card);color:var(--muted);border:1px solid var(--line);cursor:pointer;
+}
+.m-pill.active{background:var(--gold);color:#071510;font-weight:700;border-color:var(--gold)}
+
+.scoreboard{
+  background:linear-gradient(145deg, var(--card2), var(--card));
+  border:1px solid rgba(245,185,66,0.3);
+  border-radius:20px;
+  padding:15px;
+  margin-bottom:12px;
+}
+.series-row{
+  display:flex;justify-content:space-between;font-size:11px;
+  color:var(--gold);font-weight:600;margin-bottom:10px;
+}
+.team-line{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:8px 0;
+}
+.t-name{font-size:16px;font-weight:700}
+.t-score{font-size:20px;font-weight:800;color:#fff}
+.t-over{font-size:12px;color:var(--muted);margin-left:5px}
+.match-note{
+  margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);
+  font-size:12px;color:var(--green);font-weight:600;
+}
+
+.over-strip{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:10px 12px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.balls{display:flex;gap:6px}
+.b{
+  width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;background:#1b3c30;color:#eef7f2;
+}
+.b.r4{background:#247ba0;color:#fff}
+.b.r6{background:var(--green);color:#05140e}
+.b.rw{background:var(--live);color:#fff}
+
+.box{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:13px;margin-bottom:12px;
+}
+.box-title{font-size:13px;font-weight:700;color:#f7e8be;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:left}
+th{color:var(--muted);font-size:11px}
+td.r,th.r{text-align:right}
+
+.btn-row{display:flex;gap:6px;flex-wrap:wrap}
+button.s-btn{
+  padding:8px 11px;border-radius:10px;border:none;font-size:12px;font-weight:700;cursor:pointer;
+  background:var(--gold);color:#081610;
+}
+button.s-btn.alt{background:#1b3c30;color:#eef7f2;border:1px solid var(--line)}
+button.s-btn.out{background:var(--live);color:#fff}
+
+.form-grid{display:grid;gap:9px}
+input,select{
+  width:100%;padding:9px 11px;border-radius:10px;
+  border:1px solid rgba(245,185,66,0.28);background:#081812;color:#fff;font-size:13px;
+}
+
+.comm-item{
+  padding:8px 10px;border-radius:12px;background:#0c2019;
+  border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;font-size:12px;line-height:1.5;
+}
+.comm-over{color:var(--gold);font-weight:700;margin-right:6px}
+
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(7, 20, 15, 0.96);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:9px 0;
+}
+.bottom-nav button{
+  background:none;border:none;color:var(--muted);font-size:11px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;
+}
+.bottom-nav button.active{color:var(--gold);font-weight:700}
+.hidden{display:none}
+</style>
+</head>
 <body>
-<header><div><h1>MADHU <span>AI</span></h1><div class="sub">आपकी स्मार्ट हिंदी सहायक</div></div><div>● <span style="color:#7ee5ad">READY</span></div></header>
-<main>
-<section class="hero">
-<img class="avatar" src="madhu-avatar.png" alt="MADHU AI avatar">
-<div style="font-size:20px;font-weight:700;margin-top:10px">नमस्ते! मैं MADHU हूँ ❤️</div>
-<div class="status">आपकी आवाज़ सुनने के लिए तैयार</div>
-<button class="mic" id="listen" aria-label="बोलें">🎙️</button>
-<div class="hint">माइक दबाएँ और बोलें — जैसे “नोट बनाओ” या “आज का काम”</div>
-</section>
-<section class="card"><h2>आपने कहा</h2><div id="heard">अभी कोई आवाज़ रिकॉर्ड नहीं हुई।</div></section>
-<section class="card"><h2>MADHU का जवाब</h2><div id="reply">मैं आपकी Notes और Tasks संभाल सकती हूँ। AI से खुले सवालों के जवाब देने के लिए सुरक्षित ऑनलाइन AI कनेक्शन अलग से जोड़ना होगा।</div></section>
-<section class="card"><h2>📝 नया नोट</h2><div class="row"><input id="noteInput" placeholder="अपना नोट लिखें"><button class="action" id="addNote">सेव</button></div><div id="notes"></div></section>
-<section class="card"><h2>✅ आज के काम</h2><div class="row"><input id="taskInput" placeholder="नया काम लिखें"><button class="action" id="addTask">जोड़ें</button></div><div id="tasks"></div></section>
-<section class="card"><h2>🎬 MADHURI FILM 750</h2><div class="sub">वीडियो आइडिया, शूटिंग नोट्स, गाने के क्रेडिट और प्रोडक्शन टास्क यहाँ लिखकर सुरक्षित रखें।</div></section>
-<section class="card warn">यह शुरुआती फोन-फ्रेंडली प्रोटोटाइप है। Notes और Tasks इसी ब्राउज़र में सेव होते हैं। वॉइस पहचान Chrome/डिवाइस सपोर्ट और माइक्रोफोन अनुमति पर निर्भर है। अभी यह पूरा Gemini-जुड़ा AI नहीं है; API key को इस ऐप में सीधे डालना सुरक्षित नहीं होगा।</section>
-</main>
-<nav><a href="#">⌂<br>Home</a><a href="#tasks">✓<br>Tasks</a><a href="#notes">▤<br>Notes</a><a href="#reply">◉<br>Assistant</a></nav>
+
+<div class="phone-frame">
+  <div class="app-header">
+    <div>
+      <div class="app-title">MADHURI <span>CRICKET SCORE</span></div>
+      <div class="app-sub">Live Score, Scorecard & New Match</div>
+    </div>
+    <div class="live-badge">● LIVE</div>
+  </div>
+
+  <div class="app-body">
+    <div class="match-tabs" id="matchTabs"></div>
+
+    <!-- SCREEN 1: LIVE -->
+    <div id="view-live">
+      <div class="scoreboard">
+        <div class="series-row">
+          <span id="sName">Bastar Premier League</span>
+          <span id="sMeta">CRR: 9.20 • 20 Ov</span>
+        </div>
+        <div class="team-line">
+          <div class="t-name" id="teamA">Kondagaon Strikers</div>
+          <div><span class="t-score" id="scoreA">92/2</span><span class="t-over" id="overA">(10.0)</span></div>
+        </div>
+        <div class="team-line">
+          <div class="t-name" id="teamB">Jagdalpur Lions</div>
+          <div><span class="t-score" id="scoreB">Yet to bat</span><span class="t-over" id="overB"></span></div>
+        </div>
+        <div class="match-note" id="noteTxt">पहली पारी जारी • मज़बूत शुरुआत</div>
+      </div>
+
+      <div class="over-strip">
+        <span style="font-size:12px;color:var(--muted)">इस ओवर की गेंदें:</span>
+        <div class="balls" id="ballsRow"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">⚡ लाइव स्कोर अपडेट</div>
+        <div class="btn-row">
+          <button class="s-btn alt" onclick="hitBall(0,'•')">0</button>
+          <button class="s-btn alt" onclick="hitBall(1,'1')">+1</button>
+          <button class="s-btn alt" onclick="hitBall(2,'2')">+2</button>
+          <button class="s-btn" onclick="hitBall(4,'4')">4</button>
+          <button class="s-btn" onclick="hitBall(6,'6')">6</button>
+          <button class="s-btn out" onclick="hitWicket()">W</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: NEW MATCH -->
+    <div id="view-new" class="hidden">
+      <div class="box">
+        <div class="box-title">➕ नया मैच शुरू करें</div>
+        <div class="form-grid">
+          <input id="inpSeries" placeholder="टूर्नामेंट / सीरीज़ का नाम (जैसे Bastar Cup)">
+          <input id="inpTeamA" placeholder="टीम 1 का नाम (बल्लेबाज़ी)">
+          <input id="inpTeamB" placeholder="टीम 2 का नाम (गेंदबाज़ी)">
+          <input id="inpOvers" type="number" min="1" max="50" value="20" placeholder="कुल ओवर (उदा. 10 या 20)">
+          <button class="s-btn" onclick="createNewMatch()">नया मैच बनाएं और शुरू करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: SCORECARD -->
+    <div id="view-scorecard" class="hidden">
+      <div class="box">
+        <div class="box-title">🏏 बल्लेबाज़ी (Batting)</div>
+        <table>
+          <thead>
+            <tr><th>खिलाड़ी</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr>
+          </thead>
+          <tbody id="batBody"></tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <div class="box-title">🎯 गेंदबाज़ी (Bowling)</div>
+        <table>
+          <thead>
+            <tr><th>गेंदबाज़</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECON</th></tr>
+          </thead>
+          <tbody id="bowlBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: COMMENTARY -->
+    <div id="view-comm" class="hidden">
+      <div class="box">
+        <div class="box-title">🎙️ लाइव कॉमेंट्री</div>
+        <div id="commList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="active" id="b-live" onclick="switchView('live')">🏏<span>Live</span></button>
+    <button id="b-new" onclick="switchView('new')">➕<span>New Match</span></button>
+    <button id="b-scorecard" onclick="switchView('scorecard')">📊<span>Scorecard</span></button>
+    <button id="b-comm" onclick="switchView('comm')">🎙️<span>Comm</span></button>
+  </div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);
-const load=k=>JSON.parse(localStorage.getItem('madhu_'+k)||'[]');
-const save=(k,v)=>localStorage.setItem('madhu_'+k,JSON.stringify(v));
-function render(k){const el=$(k);el.innerHTML='';load(k).forEach((v,i)=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=v;let b=document.createElement('button');b.className='action';b.textContent='हटाएँ';b.onclick=()=>{let a=load(k);a.splice(i,1);save(k,a);render(k)};d.append(s,b);el.append(d)})}
-function add(k,input){let v=$(input).value.trim();if(!v)return;let a=load(k);a.unshift(v);save(k,a);$(input).value='';render(k)}
-$('addNote').onclick=()=>add('notes','noteInput');$('addTask').onclick=()=>add('tasks','taskInput');render('notes');render('tasks');
-function speak(t){$('reply').textContent=t;if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.94;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang==='hi-IN'&&/female|woman/i.test(x.name))||vs.find(x=>x.lang==='hi-IN');if(v)u.voice=v;speechSynthesis.speak(u)}
-function answer(t){let s=t.toLowerCase();if(s.includes('नोट')){speak('नोट लिखने के लिए नीचे नया नोट वाले बॉक्स में लिखें और सेव दबाएँ।')}else if(s.includes('काम')||s.includes('टास्क')){speak('आज के काम वाले बॉक्स में अपना काम लिखकर जोड़ें।')}else if(s.includes('नमस्ते')||s.includes('हेलो')){speak('नमस्ते! मैं MADHU हूँ। बताइए, आज क्या काम करना है?')}else if(s.includes('माधुरी')||s.includes('वीडियो')||s.includes('गाना')){speak('MADHURI FILM 750 के लिए अपना आइडिया या शूटिंग नोट्स नीचे नोट में सेव कर सकते हैं।')}else{speak('आपकी बात मैंने सुनी। इस शुरुआती संस्करण में मैं नोट्स और काम संभाल सकती हूँ। सामान्य सवालों के AI जवाब के लिए ऑनलाइन AI सेवा जोड़नी होगी।')}}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('listen').onclick=()=>{if(!SR){speak('इस ब्राउज़र में आवाज़ पहचान उपलब्ध नहीं है। Chrome में खोलकर माइक्रोफोन अनुमति दें।');return}let r=new SR();r.lang='hi-IN';r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>$('heard').textContent='सुन रही हूँ…';r.onresult=e=>{let t=e.results[0][0].transcript;$('heard').textContent=t;answer(t)};r.onerror=e=>speak('माइक्रोफोन या आवाज़ पहचान में समस्या आई। अनुमति जाँचें।');r.start()};
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-</script></body></html>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'madhuri_cricket_matches_v1';
+
+const defaultMatches = [
+  {
+    series: "Bastar Premier League",
+    maxOvers: 20,
+    a: "Kondagaon Strikers", r: 92, w: 2, b: 60,
+    bTeam: "Jagdalpur Lions", bScore: "Yet to bat", bOver: "",
+    note: "पहली पारी जारी • मज़बूत शुरुआत",
+    balls: ["1", "4", "•", "6", "2", "1"],
+    bat: [
+      { n: "Striker *", r: 38, b: 24, f4: 4, f6: 2 },
+      { n: "Non-Striker", r: 29, b: 19, f4: 3, f6: 1 }
+    ],
+    bowl: [
+      { n: "Bowler 1", o: "3.0", r: 24, w: 1 },
+      { n: "Bowler 2", o: "3.0", r: 29, w: 1 }
+    ],
+    comm: [
+      { o: "10.0", t: "ओवर समाप्त, स्कोर बोर्ड अपडेट।" },
+      { o: "9.4", t: "शानदार छक्का!" }
+    ]
+  },
+  {
+    series: "International T20",
+    maxOvers: 20,
+    a: "India", r: 168, w: 4, b: 108,
+    bTeam: "Australia", bScore: "Yet to bat", bOver: "",
+    note: "अंतिम 2 ओवर बाकी • तेज़ रन गति",
+    balls: ["6", "4", "1", "1", "•", "4"],
+    bat: [
+      { n: "S. Yadav *", r: 62, b: 34, f4: 5, f6: 4 },
+      { n: "H. Pandya", r: 34, b: 18, f4: 2, f6: 3 }
+    ],
+    bowl: [
+      { n: "M. Starc", o: "3.0", r: 36, w: 2 },
+      { n: "A. Zampa", o: "4.0", r: 31, w: 1 }
+    ],
+    comm: [
+      { o: "18.0", t: "अंतिम गेंद पर चौका।" }
+    ]
+  }
+];
+
+let matches = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultMatches;
+let idx = 0;
+
+function saveMatches(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(matches));
+}
+
+function overText(balls){
+  return `(${Math.floor(balls/6)}.${balls%6})`;
+}
+
+function renderTabs(){
+  $('matchTabs').innerHTML = matches.map((m, i) =>
+    `<div class="m-pill ${i===idx?'active':''}" onclick="setMatch(${i})">${m.a} vs ${m.bTeam}</div>`
+  ).join('');
+}
+
+function renderApp(){
+  renderTabs();
+  const m = matches[idx];
+  if(!m) return;
+  $('sName').textContent = m.series;
+  const crr = m.b > 0 ? ((m.r/m.b)*6).toFixed(2) : "0.00";
+  $('sMeta').textContent = `CRR: ${crr} • ${m.maxOvers} Ov`;
+  $('teamA').textContent = m.a;
+  $('scoreA').textContent = `${m.r}/${m.w}`;
+  $('overA').textContent = overText(m.b);
+  $('teamB').textContent = m.bTeam;
+  $('scoreB').textContent = m.bScore;
+  $('overB').textContent = m.bOver;
+  $('noteTxt').textContent = m.note;
+
+  $('ballsRow').innerHTML = m.balls.slice(-6).map(x => {
+    let cls = "b";
+    if(x==="4") cls += " r4";
+    else if(x==="6") cls += " r6";
+    else if(x==="W") cls += " rw";
+    return `<div class="${cls}">${x}</div>`;
+  }).join("");
+
+  $('batBody').innerHTML = m.bat.map(p => {
+    const sr = p.b > 0 ? ((p.r/p.b)*100).toFixed(1) : "0.0";
+    return `<tr><td>${p.n}</td><td class="r"><b>${p.r}</b></td><td class="r">${p.b}</td><td class="r">${p.f4}</td><td class="r">${p.f6}</td><td class="r">${sr}</td></tr>`;
+  }).join("");
+
+  $('bowlBody').innerHTML = m.bowl.map(bw => {
+    const parts = bw.o.split('.');
+    const oversNum = (parseInt(parts[0]||0,10)) + ((parseInt(parts[1]||0,10))/6);
+    const econ = oversNum > 0 ? (bw.r / oversNum).toFixed(2) : "0.00";
+    return `<tr><td>${bw.n}</td><td class="r">${bw.o}</td><td class="r">${bw.r}</td><td class="r"><b>${bw.w}</b></td><td class="r">${econ}</td></tr>`;
+  }).join("");
+
+  $('commList').innerHTML = m.comm.map(c =>
+    `<div class="comm-item"><span class="comm-over">${c.o}</span>${c.t}</div>`
+  ).join("");
+}
+
+function hitBall(runs, sym){
+  const m = matches[idx];
+  if(m.w >= 10 || m.b >= m.maxOvers * 6) return;
+  m.r += runs;
+  m.b += 1;
+  m.balls.push(sym);
+  if(m.bat[0]){
+    m.bat[0].r += runs;
+    m.bat[0].b += 1;
+    if(runs===4) m.bat[0].f4++;
+    if(runs===6) m.bat[0].f6++;
+  }
+  const ov = `${Math.floor((m.b-1)/6)}.${(m.b-1)%6}`;
+  m.comm.unshift({ o: ov, t: sym === '•' ? 'डॉट बॉल।' : `${sym} रन आए!` });
+  saveMatches();
+  renderApp();
+}
+
+function hitWicket(){
+  const m = matches[idx];
+  if(m.w >= 10 || m.b >= m.maxOvers * 6) return;
+  m.w += 1;
+  m.b += 1;
+  m.balls.push("W");
+  const ov = `${Math.floor((m.b-1)/6)}.${(m.b-1)%6}`;
+  m.comm.unshift({ o: ov, t: 'विकेट! बल्लेबाज़ आउट।' });
+  saveMatches();
+  renderApp();
+}
+
+function createNewMatch(){
+  const series = $('inpSeries').value.trim() || 'Local Cricket Match';
+  const a = $('inpTeamA').value.trim();
+  const bTeam = $('inpTeamB').value.trim();
+  const maxOvers = Math.max(1, Math.min(50, parseInt($('inpOvers').value, 10) || 20));
+  if(!a || !bTeam) return alert('कृपया दोनों टीमों के नाम लिखें।');
+
+  matches.unshift({
+    series,
+    maxOvers,
+    a, r: 0, w: 0, b: 0,
+    bTeam, bScore: 'Yet to bat', bOver: '',
+    note: `मैच शुरू • ${maxOvers} ओवर की पारी`,
+    balls: [],
+    bat: [
+      { n: 'Opener 1 *', r: 0, b: 0, f4: 0, f6: 0 },
+      { n: 'Opener 2', r: 0, b: 0, f4: 0, f6: 0 }
+    ],
+    bowl: [
+      { n: 'Opening Bowler', o: '0.0', r: 0, w: 0 }
+    ],
+    comm: [
+      { o: '0.0', t: `${a} और ${bTeam} के बीच नया मैच शुरू हुआ।` }
+    ]
+  });
+  idx = 0;
+  saveMatches();
+  $('inpTeamA').value = '';
+  $('inpTeamB').value = '';
+  switchView('live');
+  renderApp();
+}
+
+function setMatch(i){
+  idx = i;
+  renderApp();
+}
+
+function switchView(v){
+  ['live','new','scorecard','comm'].forEach(x => {
+    $('view-'+x).classList.toggle('hidden', x!==v);
+    $('b-'+x).classList.toggle('active', x===v);
+  });
+}
+
+renderApp();
+</script>
+</body>
+</html>
